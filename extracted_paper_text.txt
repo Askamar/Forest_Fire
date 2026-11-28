@@ -1,0 +1,656 @@
+=== PAGE 1 ===
+AI-Based Forest Fire Detection 
+System with Carbon Footprint 
+Impact Analysis 
+Kavita Patil¹, Sujal Bhosale², Gaurav 
+Gavhane³, Amar Khatal⁴, Vedashri Giri ⁵ 
+Department of Computer Science and Business 
+Systems, JSPM's Rajarshi Shahu College of 
+Engineering, Pune, India 
+kmpatil_csbs@jspmrscoe.edu.in | sujalbhosale.sb@gmail.com | 
+gavhanegs18@gmail.com | amarkhatal2005@gmail.com | 
+girivedashri2015@gmail.com 
+ 
+ 
+1. ABSTRACT 
+Emissions in the form of greenhouse gases, rapid and 
+precise detection of emissions becomes a requirement. 
+Traditionally used approaches to fire detection which 
+include satellite imagery, watch towers, ground 
+sensors, etc., have problems with delays, false alarms 
+and limited coverage. Modern computer vision 
+approaches such as CNN, YOLO detectors and 
+transformers have shown great success in fire and 
+smoke detection. However, the existing models are 
+not able to evaluate the impact of the fire on the 
+environment, especially the emissions of carbon 
+dioxide. This paper reviews more than twenty articles 
+that address the issues of deep learning, object 
+detection, sensor networks, unmanned aircraft system 
+(UAS) based fire detection and ensemble learning. 
+The problems that are persistent in these articles are 
+analyzed and an approach to fire detection using 
+CNN/YOLO and CO₂ emissions estimation for each 
+biome type and burned area is proposed. The 
+computational model of the CO₂ emissions estimator 
+is included as a numerical example. 
+Keywords: forest fire detection; deep learning; 
+YOLO; UAV based fire detection; CO₂ emissions 
+estimation 
+ 
+2. INTRODUCTION 
+They regulate regional climates, maintain soil 
+health, provide habitats for different kinds of 
+plants and animals, and absorb carbon dioxide 
+from the air. Just one fire incident can make all 
+these advantages vanish within moments and 
+release decades-worth of stored carbon back into 
+the atmosphere. Climate change only makes the  
+situation worse, as higher temperatures contribute 
+to longer periods of drought and higher 
+probability of fires, both natural and human-
+caused. Each currently used method of wildfires 
+monitoring has its drawbacks. Satellite 
+observations allow monitoring large areas, but 
+they visit a given location rarely and cannot 
+penetrate through the clouds.  
+Observation through ground-based sensor networks 
+provides precise local information about 
+environmental conditions but is highly susceptible to 
+interference due to disturbances not related to fires. 
+Observation from watchtowers allows observing only 
+small line-of-sight areas of the forest. There is another 
+approach that can be used – computer vision: CNNs 
+can be trained to identify images with fire and smoke 
+under any imaging conditions, providing continuous 
+monitoring that is impossible to perform manually [1], 
+[10]. While the detection capabilities of these 
+algorithms have greatly improved recently, the 
+majority of research stops at detection.Not much 
+research has been done to answer this particular 
+question regarding the actual cost to the environment 
+of fire detection and especially from the point of view 
+of CO₂ emissions. It is this very gap that this paper 
+aims to fill. In the third part of the essay we will 
+discuss the existing technical methods of fire detection 
+as described by the literature. The fourthpart contains 
+the identified research questions. The fifth part 
+describes the methodology of the analysis of these 
+questions. The sixth part introduces the fire detection 
+and carbon cost approach. The seventh part shows the 
+logic behind this approach using an example. 
+ 
+3. LITERATURE SURVEY 
+ 
+3.1 Deep learning approaches to fire detection 
+Deep learning methods in fire detection. The 
+approaches that utilize CNN constitute the 
+fundamental techniques in fire detection through 
+visual means. They work by learning the color 
+gradient of the flames, the textured smoke, and the 
+edge of fire from the strong light of the sun. The most 
+referenced techniques of deep learning include 
+FireNet-CNN that was reported to attain more than 
+99% accuracy while applying Grad-CAM saliency 
+maps to explain the part of the image that led to the 
+fire detection [10],[25]. If the labeled data of fires is 
+limited, transfer learning from backbones such as 
+VGG16, ResNet50, InceptionV3, and DenseNet is 
+recommended [6]. 
+ 
+3.2 YOLO-based real-time detection 
+The The YOLO family (You Only Look Once) is an 
+object detection algorithm that approaches fire 
+detection as one regression problem where class and 
+coordinates of the bounding box are predicted 
+simultaneously in one forward pass, which makes it 
+possible to use for real-time fire detection. 
+The real-time fire detectors based on YOLOv7 and 
+YOLOv8 have accuracy higher than 83% and recall 
+higher than 95% [2],[12]. YOLOv11n, which is a 
+lightweight model of YOLO, is able to run in the 
+drone’s onboard memory; however, due to reduced 
+number of parameters, it becomes impossible to detect 
+small and occluded fires [1],[4]. Attention-enabled 
+
+=== PAGE 2 ===
+YOLO models and knowledge distillation-based 
+real-time detectors were introduced to solve this 
+problem without extra computational costs. 
+ 
+3.3 Ensemble and hybrid learning approaches 
+Ensemble learning minimizes the variance of a single 
+detector, improves accuracy, but leads to an increase 
+in inference time. The combination of YOLOv5, 
+EfficientDet, and EfficientNet proved to improve 
+accuracy by 11%, and reduced the number of false 
+positives in half compared to the best-performing 
+single model [8],[14]. Hybrid approaches combining a 
+deep feature extractor with a decision tree or a 
+boosting classifier are highly efficient in case when 
+there is a small amount of labeled images, but the 
+whole approach requires more computational power 
+than a single model. 
+ 
+3.4 UAV-based detection systems 
+UAVs are able to fill the gap between the range 
+limitations of ground sensors and limitations of 
+satellites. Their mobility, the possibility to fly even 
+under cloud cover and to capture high-resolution 
+imagery makes them perfect for not only the detection 
+process, but also for the post-detection analysis of the 
+affected area. UAV deep learning pipelines have been 
+proven able to detect 99% of the fires, while 
+estimating the burn area needed for the calculation of 
+further emissions [26]. 
+ 
+3.5 Sensor and IoT-based systems 
+As opposed to camera-based technologies, wireless 
+sensor networks (WSN) measure ambient factors such 
+as temperature, humidity, and gas concentration. 
+Pipeline systems that incorporate transformers along 
+with Isolation Forest and XGBoost classifiers have 
+proved to have an accuracy rate of around 95%, based 
+on the sensor data without continuous retraining 
+[9],[15]. The problem with using WSN data is that 
+even factors that are not related to the fire event might 
+produce similar readings in the sensors; consequently, 
+the combination of sensory and camera-and weather-
+driven models is crucial [18]. 
+ 
+3.6 Transformer and advanced architectures 
+Although transformers were initially designed for 
+natural language processing tasks, self-attention 
+technique can be easily applied to image-based 
+fire detection, including detection of coarse fire 
+area and smoke texture. Models that employ 
+transformers, for example, HDSDNet models 
+with multi-level attention blocks, have shown 
+outstanding results when it comes to smoke 
+detection; however, they require much greater 
+resources than CNN- and YOLO-based 
+solutions, making them unsuitable for drones 
+[16]. 
+ 
+3.7 Classical machine learning for fire prediction 
+Support Vector Machine (SVM) and Random Forests 
+(RF) are still pertinent in predicting the locations of 
+high risks of fire, where weather conditions, 
+vegetation index, and previous fires are used to 
+forecast the places of risk before the fires happen, 
+with the highest accuracy rate of 96% [7], [20], [21]. 
+However, the main disadvantage of the 
+aforementioned algorithms is that they cannot detect 
+or verify the presence of the fire from its visual 
+features. They must be used complementarily and not 
+alternatively to the image-based technique. 
+ 
+3.8 Dataset bias and generalization 
+The over-fitting to geographical and climatic 
+characteristics of the data set is the challenge that 
+remains to be solved. For example, an algorithm 
+trained on the Mediterranean forest fires would not 
+guarantee the same level of effectiveness in 
+recognizing the tropical forest fires because of the 
+different vegetation and canopies [19],[3]. 
+ 
+3.9 Fire spread prediction and additional detection 
+approaches 
+Fire spread prediction regarding speed and direction is 
+just as important as the detection itself. The random 
+forest algorithm combined with remote sensing data 
+allows for spread prediction with an accuracy of 
+above 92% [20]. Other prediction methods based on 
+image processing techniques are used for determining 
+the presence of a fire without actually seeing it first 
+[5], [13]. The synthetic aperture radar technique 
+DInSAR allows fire detection in case of peat or 
+subsurface fires which cannot be seen by optical 
+sensors [22]. Explainability tools such as 
+FireDetXplainer are becoming more popular since 
+they help operators understand why a specific frame 
+was detected [23]. 
+ 
+4. RESEARCH GAP 
+Analysis of the results discussed in Section 3 shows 
+that there are five common vulnerabilities, which 
+make necessary to create the framework proposed in   
+paper.
+
+=== PAGE 3 ===
+[2],[12] flames 
+sensitivity 
+positives 
+disturbance 
+Monteiro [7],[20] 
+confirmatory 
+Environment quantification — in researches that use  
+detection approach, it is not possible to calculate the 
+CO₂ emission from the fire because of the large 
+dependence of the amount of carbon emissions from 
+the type of forest, biomass density, and area [16]. 
+Computational efficiency — because of high 
+precision, transformer and ensemble networks have 
+high computational cost compared with the drones or 
+other edge computing hardware [16],[8]. Geographical 
+bias — some of the reviewed models are trained on 
+the extremely limited geographical range of fire 
+images and cannot work properly for underrepresented 
+biomes such as tropical or peat forests [19],[22].   
+Edge case detection — smoke of distant fires, fires at 
+night time, and partially occluded fires are challenging 
+for current detectors. Communication and response — 
+it is necessary not only to detect fire, but to 
+communicate about it with relevant responder; some 
+reviewed approaches can detect the fire but cannot 
+send severity report [17],[24]. 
+ 
+5. RESEARCH METHODOLOGY 
+To ensure that the research gaps identified in Section 
+4 reflect the literature as a whole rather than isolated 
+examples, the survey underlying this paper followed 
+a structured three-stage review methodology. 
+5.1 Source selection 
+Candidate papers were drawn from IEEE Xplore, 
+MDPI journals (Sensors, Fire, Remote Sensing, 
+Future Internet), Elsevier venues (Procedia Computer 
+Science, Forest Science), and related indexed sources, 
+using search terms combining “forest fire” or 
+“wildfire” with “deep learning”, “YOLO”, “CNN”, 
+“UAV”, “sensor network”, “ensemble learning”, or 
+“carbon emission”. Papers published between 2019 
+and 2026 that were peer-reviewed or from recognised 
+proceedings, and that reported at least one 
+quantitative performance metric, were retained; 
+purely conceptual or non-fire-related computer-
+vision papers were excluded. 
+ 
+5.2 Comparative coding 
+Each retained paper was coded along six dimensions: 
+(i) detection modality (image, sensor, UAV, or 
+hybrid), (ii) model family (CNN, YOLO, 
+transformer, ensemble, or classical ML), (iii) reported 
+accuracy/precision/recall, (iv) 
+computational/hardware requirement, (v) dataset 
+scope and geographic bias, and (vi) whether the study 
+addressed post-detection environmental impact. This 
+coding produced the subsection structure of Section 3 
+and the summary comparison in Table 1. 
+Table 1. Summary of quantitative results reported by the reviewed literature, coded by detection modality (see Section 5.2).  
+ 
+Approach Representative study Reported metric Key limitation 
+CNN (FireNet-CNN) Alam et al. [10],[25] >99% accuracy High compute for edge use 
+YOLOv7 / YOLOv8  Chetoui & Akhloufi  >83% precision, >95% recall Misses small / obscured 
+YOLOv11n (lightweight) Zhou & Jiang [1],[4] Real-time on drones Reduced small-flame 
+Ensemble 
+(YOLOv5+EffDet+EffNet) Xu et al. [8],[14] +11% accuracy, ~50% fewer false   
+High inference cost 
+UAV-based CNN Chen et al. [26] ~99% detection efficiency Flight-time / battery limits 
+Sensor + Transformer 
+(Isolation Forest / XGBoost)  
+Haque & Soliman 
+[9],[15] ~95% accuracy False alarms from non-fire 
+Classical ML (SVM / RF) Patil et al.; Lima & up to 96% accuracy No visual confirmation of fire 
+RF + remote sensing (spread 
+prediction) Lima & Monteiro [20] >92% accuracy Predictive only, not 
+ 
+ 
+ 
+ 
+5.3 Gap synthesis 
+The coded dimensions were cross-tabulated (Table 1) 
+to identify capabilities that are individually well 
+studied but rarely combined in a single system — 
+most notably, real-time detection combined with 
+quantified carbon-emission reporting. This cross-
+tabulation directly motivated the design choices 
+described in Section 6. 
+ 
+ 
+
+=== PAGE 4 ===
+6. PROPOSED SYSTEM 
+ 
+6.1 System overview 
+This architecture acts as a pipeline that is designed to 
+detect incidents related to fire and smoke and evaluate 
+their impact on the environment. There are five stages 
+involved in this process: (1) real-time visual data 
+capturing, (2) detection of fire and smoke, (3) 
+estimation of fire area size and environmental impact, 
+(4) alerts generation depending on severity of the 
+incident and (5) visualization of the gained data via 
+dashboard. Fig. 1 and fig. 2 show corresponding 
+technical pipeline. 
+ 
+6.2 Detection module 
+Incoming video frames are being normalized, 
+augmented and resized before processing via CNN 
+backbone (either MobileNet or ResNet depends on 
+hardware budget). Then YOLO head is used for 
+detecting fire location by means of generating 
+bounding boxes and corresponding confidence scores 
+for detected fire. Every detection is accompanied by 
+Grad-CAM heat map and thus providing 
+interpretability of detected incident, which was 
+identified as the problem in several reviewed systems 
+[23]. 
+ 
+6.3 Sensor and UAV integration module 
+Along with the visual data processing pipeline, there 
+is a monitoring branch (the second step of the 
+algorithm illustrated in Figure 1) that receives data 
+from satellite and IoT sensors and processes the wind 
+speed, humidity, and ambient temperature. With the 
+help of land cover lookup (vegetation types database), 
+this information helps to build up the fire signature 
+that takes into account both the intensity and the size 
+of a potential fire. This approach serves as the main 
+tool for false alarms prevention in sensor-based 
+systems [18] – only the anomalous signal from the 
+sensor can cause an alarm if the vision pipeline 
+confirms that signal, and vice versa. 
+ 
+6.4 Fire-profile fusion and decision logic 
+The fire signature is then compared to the current 
+environmental conditions to verify the fire/smoke 
+detection results. The negative decision leads to 
+passive monitoring continuation, while the positive 
+one means moving to calculating the area of burning 
+with the help of the detection bounding box and GPS 
+calibration for the carbon footprint estimation module 
+(see Section 6.5). Finally, the fire severity 
+classification is done – low, medium, or critical 
+(Figure 2). 
+severity events are logged for passive monitoring, and 
+dispatch is prioritised when multiple concurrent 
+events compete for response resources [17]. 
+ 
+6.5 Carbon footprint estimation module 
+The carbon footprint estimation module works with a 
+validated burned area and translates it into CO2  
+emissions estimates by using the following commonly  
+used formula for the emission factor:  
+CO₂ (t) = A × B × CF × Cf × (44/12) (1) 
+where A is an estimate of the burned area (hectares), 
+B is the above-ground biomass density (t/ha, which is 
+taken from the land-cover lookup), CF is the 
+combustion factor –a proportion of biomass which is 
+burning during the fire, Cf is the fraction of carbon in 
+the dry biomass (usually equals 0.45-0.47), and 
+(44/12) is the coefficient of 
+converting carbon mass to CO2 mass by molecular 
+mass. 
+Since both B and CF depend on the type of 
+vegetation,the land cover lookup allows choosing the 
+proper values of both factors for each biome, solving 
+the problem of data set generalization described in 
+Section 3.8. Equation (1) is derived numerically in 
+Section 7. 
+ 
+6.6 Alerting, reporting, and continuous learning 
+Events that have been detected, carbon estimates, 
+bounding boxes, and geographic coordinates are all 
+written in the persistent dashboard log file. Automatic 
+report consisting of carbon estimate along with an 
+alert at the agency level is generated and saved in the 
+archives. Entries from the log file are provided from 
+time to time to the model training/re-training pipeline 
+which helps improve detection and estimation models 
+as there are more and more confirmed events 
+collected; moreover, it is a means to solve the data 
+bias issue discussed in Section 3.8. 
+ 
+6.7 Technical novelty and comparative positioning 
+The framework proposed above is compared to the 
+approaches discussed in Table 2. None of the 
+surveyed papers manages to combine real-time 
+multimodal detection with carbon impact estimation 
+and reporting. Most of the papers either focus on 
+improving detection accuracy separately or work with 
+environmental impact in general. Thus, novelty of the 
+framework proposed is not only a novel detector, but 
+(a) vision-based localization,(b) sensors/UAVs as a 
+corroborative means to prevent false positives and (c) 
+biome-aware formula-based carbon calculation 
+component. 
+Table 2. Comparative positioning of the proposed framework against representative literature approaches. 
+
+=== PAGE 5 ===
+ 
+[10] 
+ 
+ 
+ 
+ 
+control 
+ 
+ 
+quantification 
+ 
+ 
+ 
+ 
+ 
+6.8 Technical workflow diagram 
+ 
+7. ILLUSTRATIVE CASE STUDY: WORKED 
+EXAMPLE OF CARBON FOOTPRINT 
+ESTIMATION 
+As implementation of the proposed framework has 
+not yet begun, this section does not report measured 
+experimental results. Instead, it works through a 
+representative numerical example using Equation (1) 
+and literature-reported detection-performance ranges, 
+to demonstrate how the carbon-footprint module 
+would be applied in practice and how its output 
+should be interpreted. This worked example is a 
+proof-of-concept illustration of the computational 
+logic, not an empirical validation of a deployed 
+system. 
+ 
+ 
+Figure 1. Detection and fire-profiling workflow (Part A: 
+detection side; Part B: satellite/IoT monitoring).  
+ 
+ 
+Figure 2. Carbon-footprint estimation, severity classification, 
+and reporting workflow.  
+ 
+7.1 Scenario 
+Consider a candidate fire event captured by the vision 
+pipeline in a tropical dry-forest region. The YOLO 
+localisation stage returns a bounding box with 
+confidence 0.94, within the 83–99% precision range 
+reported for YOLO- and CNN-based detectors in 
+Section 3 [2],[10],[12]. GPS-calibrated burn-area 
+estimation from the bounding box yields A = 5.2 
+hectares. The land-cover lookup identifies the 
+affected vegetation as tropical dry forest, for which 
+literature-reported above-ground biomass density is 
+B ≈ 180 t/ha, with a typical wildfire combustion factor 
+CF = 0.50 and carbon fraction Cf = 0.47. 
+ 
+7.2 Calculation 
+Applying Equation (1) stepwise: 
+Dry matter affected: A × B = 5.2 × 180 = 936.0 t 
+Biomass combusted: 936.0 × CF = 936.0 × 0.50 = 
+468.0 t 
+Carbon released: 468.0 × Cf = 468.0 × 0.47 = 
+219.96 t C 
+CO₂ released: 219.96 × (44/12) ≈ 806.5 t CO₂ 
+Table 3 summarises these intermediate values. 
+Capability FireNet-CNN YOLOv7/v8 
+[2] Ensemble [8] Sensor+Transf. 
+[9] 
+UAV-CNN 
+[26] Proposed 
+Real-time capable Partial Yes No Yes Yes Yes 
+Multi-modal fusion No No No No Partial Yes 
+Cross-source false-positive No No Partial No No Yes 
+Burn-area estimation No No No No Yes Yes 
+Carbon-footprint No No No No No Yes 
+Severity-tiered alerting No No No No No Yes 
+Edge / UAV deployable Limited Yes No Yes Yes Yes 
+
+=== PAGE 6 ===
+7.3 Interpretation 
+In the context of this situation, this number reflects the 
+emission from over 150 normal passenger cars on an 
+annual basis. From the perspective of the seriousness 
+criteria discussed in the previous chapter, this situation 
+would be considered medium-critical, as it would 
+reflect the emission of CO₂ on hundreds of tons scale 
+with high level of confidence. In such a situation, there 
+will be an alert for emergency services and GIS alert 
+instead of just recording the event. 
+It is worth noting that the case study also illustrates the 
+dependence of the module on the input: because both 
+B and CF are biome dependent, the same 5.2 hectare 
+burn area in low biomass grassland (B ≈ 40-60 t/ha) 
+will lead to about three to four times smaller CO2 
+emissions estimate; therefore, the necessity of using a 
+lookup table for land cover instead of a single 
+emission factor can be explained. A full field 
+validation, as well as the comparison with ground truth 
+information on burn severity and independently 
+obtained emission estimates, is considered one of the 
+future works to be done after initial deployment 
+(Section 8). 
+ 
+8 FUTURE SCOPE 
+There are several possible directions to expand the 
+approach outlined above. Incorporation of a vision-
+language model will make the system able to describe 
+detected events in human language, which will facilitate 
+interpretation by operators. Further integration of 
+camera images with sensor data will help make the 
+system more robust, especially in the light of detection 
+difficulties outlined in Section 4. It makes sense to scale 
+the detection area from one forest fragment to a national 
+or continental monitoring network as soon as the cost of 
+edge deployment is proved. 
+Resilience to rain, night time conditions, and 
+smoke obstructing the flame is an open problem 
+within the larger area of research as well, 
+regardless of this particular approach. The direct 
+link with disaster management and carbon 
+emission reports on a national and international 
+level where the estimate of CO₂ per fire incident 
+can be utilized in the approach to develop an 
+integrated environment assessment framework. 
+Review of more than twenty papers pertaining to 
+fire detection through deep learning, ensemble, 
+drone, and sensors shows that although the 
+accuracy estimates are between 93% and 99%, 
+the application of these algorithms is constrained 
+by computational complexity and weak cross-
+regional generalizability (sections 3.8, 4). 
+Detection and environmental impact evaluation 
+have received less attention than mere detection 
+accuracy. 
+ 
+ 
+9 CONCLUSION 
+In the case of forest fire detection using deep learning 
+based classification, object detection, ensembles, AV-
+based surveillance, sensor networks, and 
+transformers, I applied the aforementioned structured 
+coding approach (section 5) and determined persisting 
+gaps within literature. While some models have 
+achieved accuracy benchmarks exceeding 93%, with 
+some cases reaching 99%, there are still some open 
+questions such as problems related to computation on 
+edge, lack of variability in training data, cross-biome 
+generalization problems, difficulties in detecting 
+occluded and early fires, and last but not least, 
+complete neglect of the environmental impact 
+assessment. The proposed solution in section 6 
+resolves the aforementioned issues via combining 
+CNN/YOLO detection, corroborating it with sensors 
+and UAVs, and including biome-specific carbon 
+footprint estimation together with the confirmation of 
+the detected fires, thus producing an actionable, 
+severity-ranked report, rather than just a detection. In 
+section 7, an example of carbon footprint estimation 
+procedure is provided, illustrating computational steps 
+and the interpretation of the results obtained. The 
+current implementation stage is incomplete, and the 
+next immediate stages of action will include staged 
+implementations – first, in benchmark fire image sets, 
+then in a controlled field experiment. 
+REFERENCES 
+[1] K. Zhou and S. Jiang, “An improved YOLOv11n model for 
+forest fire detection,” Sensors, vol. 25, no. 2989, 2025.  
+[2]  M. Chetoui and M. A. Akhloufi, “Enhancements for YOLOv8 
+and YOLOv7 for smoke and fire detection,” Fire, vol. 7, no. 135, 
+2024.  
+[3] I. ElMadafri, M. Pena, and N. Olmedo Torre, “Real-time forest 
+fire detection using hierarchical multitask knowledge 
+distillation,” Fire, vol. 7, no. 392, 2024.  
+[4] K. Zhou and S. Jiang, “Lightweight YOLOv11 for real-time 
+forest fire detection,” Electronics, vol. 14, no. 1508, 2025.  
+[5] Y. Li et al., “An image processing method for forest fire 
+prediction,” PLOS ONE, vol. 21, no. 1, 2026.  
+[6] M. Aaricha, A. Rouijel, and A. Amine, “A deep learning model 
+to predict fire from satellite imagery,” Procedia Computer 
+Science, vol. 251, pp. 758–763, 2025.  
+[7] K. Patil et al., “Machine learning algorithms to predict forest 
+fires,” International Research Journal of Multidisciplinary 
+Technovation, 2025.  
+[8] R. Xu, H. Lin, K. Lu, L. Cao, and Y. Liu, “An ensemble 
+learning-based model for forest fire prediction,” Forests, vol. 12, 
+no. 217, 2021.  
+[9] A. Haque and H. Soliman, “A Transformer Autoencoder, 
+Isolation Forest, and XGBoost-based detection model,” Future 
+Internet, vol. 17, no. 164, 2025.  
+[10] G. M. I. Alam, X. Zhang, H. Zheng, and L. Shannon, “FireNet: 
+CNN and explainable AI for fire detection,” IEEE Access, 2025.  
+[11] K. Zhou and S. Jiang, “A lightweight forest fire detection 
+technique based on YOLO feature extraction with attention 
+mechanisms,” Sensors, 2025.  
+[12] M. Chetoui and M. A. Akhloufi, “YOLO-based deep learning 
+models for real-time fire detection,” Fire, 2024.  
+
+=== PAGE 7 ===
+[13] Y. Li et al., “Combining image processing and deep 
+learning to boost early forest fire detection and prediction,” 
+2026. 
+[14] R. Xu et al., “Reducing false positives in deep-learning-
+based forest fire detection and mitigation using an ensemble 
+approach,” Forests, 2024.  
+[15] A. Haque and H. Soliman, “Hybrid machine learning and 
+transformer models for predicting forest fires,” Future 
+Internet, 2025.  
+[16] Y. Wu et al., “Transformers and HDSDNet architecture for 
+multiscale detection of smoke from forest fires,” IEEE 
+Access, 2025.  
+[17] Z. Zhang et al., “A machine learning approach to optimize 
+forest firefighter resource dispatch,” Fire Safety Science, 
+2023. 
+[18] X. Zhao and S. T. Jacobson, “Fusion of sensor data and 
+critical fire weather information for early detection of forest 
+fires,” Forest Science, 2023.  
+[19] F. De Souza Ribeiro et al., “Artificial intelligence models 
+for forest fire risk prediction,” Forest Science Journal, 2023.  
+[20] M. P. Lima and D. D. Monteiro, “Machine-learning-
+based algorithms to predict forest fire weather 
+conditions,” Remote Sensing, 2023.  
+[21] J. Ferreira et al., “A machine learning model for 
+evaluation of forest cover conditions and their effect 
+on forest fire risk prediction,” Journal of 
+Environmental Science, 2023.  
+[22] J. Widodo et al., “Detection of risk areas from peat 
+fires using DInSAR methods,” IEEE Access, 2019.  
+[23] S. F. Rubab et al., “FireDetXplainer: explained 
+models for fire detection,” IEEE Access, 2024.  
+[24] D. Q. Tran et al., “Forest fire response system using 
+deep learning approaches,” IEEE Access, 2022.  
+[25] G. M. I. Alam et al., “Real-time detection of forest 
+fires using FireNet-CNN methodology,” unpublished, 
+2025.  
+[26] X. Chen et al., “Wildfire detection using a drone-
+based dataset,” IEEE Access, 2022.  
+ 
+ 
+

@@ -1,0 +1,94 @@
+=== PAGE 1 ===
+■ AI-Based Forest Fire Detection System with Carbon Footprint Impact Analysis
+Comprehensive Implementation Paper Figures & Empirical Outputs Catalog
+Authors: Prof. Kavita Patil, Sujal Bhosale, Gaurav Gavhane, Amar Khatal, Vedashri Giri
+Affiliation: Department of Computer Science and Business Systems, JSPM's Rajarshi Shahu College of Engineering, Pune, India
+Published Base Paper: ICAI4SG: International Conference on Artificial Intelligence for Social Good (Paper ID: 40)
+Figure ID
+System Architecture
+Stage
+Component / Empirical Output Description
+Key Metrics / Validated Derivation
+Figure 1
+Stage 2: Vision & XAI
+Dual-Stream Empirical Optical Detection & Grad-CAM Saliency Overlay
+Confidence: 89.1%, 87.2%, 84.0% | Saliency Localization
+Figure 2
+Stage 1-5 Pipeline UI
+Live Computer Vision Ingestion & Decision Dashboard View
+5-Stage Workflow Execution (<105ms CPU / <45ms GPU)
+Figure 3
+Stage 4: Carbon Engine
+Equation (1) Biome Carbon Footprint Engine & EPA Equivalencies
+A=5.2ha ➔ 806.52 t CO■ (Critical) | A=0.588ha ➔ 91.20 t CO■
+Figure 4
+Stage 1: Central Ops
+Real-Time Emergency Command Center & Active Hotspot Tracker
+3 Active Hotspots, Weather Telemetry & Dispatch Gateway
+Figure 5
+Stage 3: Drone Recon
+Autonomous UAV Drone Reconnaissance & Geospatial GIS HUD
+Alt: 450m | Spd: 42 km/h | FLIR Thermal Core v2 Stream
+Figure 6
+Stage 5: Alert System
+Severity-Tiered Incident Alert Dispatch & Emergency Queue
+Multi-channel dispatch (SMS, Email, Agency Dashboard)
+Figure 7
+Stage 5: Audit & Trends
+Telemetry Analytics, Canadian FWI Trends & Certified Audit PDF/JSON
+100% compliance audit trail & historical FWI monitoring
+Note for Paper Authors: This document contains high-resolution system screenshots, empirical inference bounding-box outputs, Grad-CAM attention saliency maps, and carbon calculation derivations extracted
+directly from the working implementation. Each figure corresponds directly to the sections and methodology of the 7-page implementation paper.
+
+
+=== PAGE 2 ===
+Figure 1: Empirical Computer Vision Detection & Dual-Stream Grad-CAM Saliency Overlay
+Stage 2 Empirical Output: Comparison of the raw optical input frame (left), YOLO localized bounding box detection output with class confidence badges (center), and the dual-stream Grad-CAM
+interpretability saliency heatmap highlighting convolutional feature activations over the active flame/smoke plume (right). Test image: BoWFire benchmark optical frame fire000.png.
+(a) Raw Optical Frame
+BoWFire wildfire candidate frame
+(b) YOLOv8 Bounding Boxes
+SMOKE 89.1%, 87.2%, 84.0%
+(c) Grad-CAM Saliency Activation
+High-temperature convolutional gradient
+
+
+=== PAGE 3 ===
+Figure 2: AI Computer Vision Fire Detection & 5-Stage Processing Pipeline UI
+Operations Ingestion Interface: Shows the live web application interface for multi-spectral ingestion. Operators can upload local optical frames, trigger research benchmark samples, inspect bounding
+boxes, toggle Grad-CAM saliency overlays, review IoT weather corroboration, and view real-time carbon estimation outputs.
+
+
+=== PAGE 4 ===
+Figure 3: Interactive Equation (1) Biome Carbon Footprint Engine & EPA Equivalencies
+Stage 4 Environmental Impact Interface: Implements Equation (1) with dynamic land-cover biome lookup (Tropical Dry Forest, Rainforest, Temperate, Boreal, Grassland, Savannah). Displays
+stepwise derivation of dry matter affected, biomass combusted, carbon released, and net atmospheric CO■ tonnage alongside EPA equivalency indices (passenger vehicles, tree seedlings, residential
+homes) and automated severity classification.
+
+
+=== PAGE 5 ===
+Figure 4: Real-Time Operations Command Center & Active Wildfire Incident Dashboard
+Central Management Console: Real-time situational awareness dashboard aggregating total active fires, verified suppression counts, total CO■ released (metric tonnes), and estimated hectares
+saved. Includes interactive GIS tracker preview, regional environmental weather conditions (temperature, humidity, wind), and fast-action emergency dispatch.
+
+
+=== PAGE 6 ===
+Figure 5: Autonomous UAV Drone Reconnaissance & Geospatial GIS Hotspot Tracking
+Stage 1 & Stage 3 Monitoring Interface: Autonomous UAV Drone Reconnaissance panel (Flight #D88 Alpha) showing live video telemetry HUD (altitude 450m, ground speed 42 km/h, 84% battery,
+thermal infrared sensor status) alongside interactive Leaflet GIS hotspot map tracking active forest fire incidents across Bandipur and Mudumalai reserves.
+
+
+=== PAGE 7 ===
+Figure 6: Multi-Channel Emergency Alert Dispatch & Agency Incident Queue
+Stage 5 Incident Response Interface: Severity-tiered emergency alert queue (Critical, Medium, Low). Confirmed wildfire events automatically trigger multi-channel notifications (automated SMS, Email
+alerts, and agency dashboard banners) with geographic coordinates, burn area, estimated CO■ tonnage, and recommended firefighting mobilization actions.
+
+
+=== PAGE 8 ===
+Figure 7: Telemetry Analytics, Canadian Fire Weather Index (FWI) & Certified Compliance Audit Reports
+Analytical Intelligence & Compliance: Dual-panel display featuring (a) historical telemetry analytics, regional risk heatmaps, and seasonal Canadian Fire Weather Index (FWI) tracking curves, and (b)
+certified disaster incident audit reporting panel offering downloadable standardized PDF and JSON environmental compliance records.
+(a) Telemetry Analytics & FWI Trends
+(b) Certified Compliance Audit Reports
+
+
